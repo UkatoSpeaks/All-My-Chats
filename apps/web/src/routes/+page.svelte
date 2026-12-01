@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { animate, scroll, inView } from 'motion';
 	import { reduced } from '../lib/motion';
+	import FeatureTour from '../lib/FeatureTour.svelte';
 
 	// The page's own design kit (static/assets) is plain JS that finds its markup on load; load it once the
 	// prerendered markup is in the DOM. Links to /app reload the page, so each visit starts it fresh.
@@ -103,6 +104,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>AllMyChats</a>
     <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
       <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
       <div class="nav__item"><a class="nav__link" href="#agents">Agents</a></div>
       <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
@@ -185,6 +187,8 @@
       <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="/app" data-sveltekit-reload>Search your chats<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><p class="hero__note">Free. Runs in your browser, nothing is uploaded.</p></div>
     </div></div>
   </section>
+
+  <FeatureTour />
 
   <!-- APP FRAME -->
   <section class="section" id="app" aria-labelledby="app-h">

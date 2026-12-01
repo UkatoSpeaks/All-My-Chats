@@ -11,7 +11,7 @@
 	const sources: { id: Filter; label: string; ready: boolean }[] = [
 		{ id: 'all', label: 'All chats', ready: true },
 		{ id: 'chatgpt', label: 'ChatGPT', ready: true },
-		{ id: 'claude', label: 'Claude', ready: false },
+		{ id: 'claude', label: 'Claude', ready: true },
 		{ id: 'gemini', label: 'Gemini', ready: false }
 	];
 	const sourceName: Record<Source, string> = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' };
@@ -61,7 +61,7 @@
 			}
 			const n = await saveChats(e.data.chats);
 			chats = await db.chats.orderBy('updated').reverse().toArray();
-			status = `${n.toLocaleString()} ChatGPT chats imported. They stay in this browser.`;
+			status = `${n.toLocaleString()} ${sourceName[e.data.chats[0]?.source ?? 'chatgpt']} chats imported. They stay in this browser.`;
 			busy = false;
 		};
 		worker.onerror = () => {
@@ -147,18 +147,18 @@
 		<p class="loading">Opening your archive…</p>
 	{:else if !chats.length}
 		<main class="empty" use:rise={{ y: 12 }}>
-			<h1>Bring in your ChatGPT chats</h1>
-			<p class="lead">Ask ChatGPT for your data, then drop the zip here. It is read inside this browser tab and never uploaded.</p>
+			<h1>Bring in your ChatGPT or Claude chats</h1>
+			<p class="lead">Ask ChatGPT or Claude for your data, then drop the zip here. It is read inside this browser tab and never uploaded.</p>
 			<ol class="steps">
-				<li><b>In ChatGPT</b> open Settings › Data controls › Export data.</li>
-				<li><b>Open the email</b> ChatGPT sends you and download the zip.</li>
+				<li><b>In ChatGPT</b> open Settings › Data controls › Export data. <b>In Claude</b> open Settings › Privacy › Export data.</li>
+				<li><b>Open the email</b> they send you and download the zip.</li>
 				<li><b>Drop the zip</b> anywhere on this page, or pick it below.</li>
 			</ol>
 			<button class="drop" type="button" onclick={() => fileInput?.click()} disabled={busy}>
-				<span class="drop__title">{busy ? 'Importing…' : 'Drop the ChatGPT export here'}</span>
+				<span class="drop__title">{busy ? 'Importing…' : 'Drop your export here'}</span>
 				<span class="drop__sub">A .zip, or conversations.json from inside it</span>
 			</button>
-			<p class="note">Claude and Gemini imports come next.</p>
+			<p class="note">Gemini import comes next.</p>
 		</main>
 	{:else}
 		<div class="work">
