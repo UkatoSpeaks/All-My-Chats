@@ -1,0 +1,35 @@
+/* Cabinet Grotesk — via fontshare */
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/cabinet-grotesk-100-900-normal-a2d4a1b3.woff2') format('woff2');
+}
+
+/* Switzer — via fontshare */
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/switzer-100-900-normal-2a46d022.woff2') format('woff2');
+}
+
+/* Azeret Mono — via fontshare */
+@font-face {
+  font-family: 'Azeret Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/azeret-mono-100-900-normal-a40f4d18.woff2') format('woff2');
+}
+
+/* Switzer — via fontshare */
+@font-face {
+  font-family: 'Switzer';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/switzer-100-900-italic-11481665.woff2') format('woff2');
+}

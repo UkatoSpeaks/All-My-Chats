@@ -1,0 +1,107 @@
+/* AllMyChats landing page: tokens and page-only rules (was inline in the old index.html) */
+:root {
+  /* palette (2026-12-01): warm paper, ink, acid lime. Lime is a fill (buttons, highlights, marks),
+     never text on paper: text that needs the hue uses --p-accent-text, a deep olive */
+  --p-bg: #f7f6f1; --p-surface: #eeece4; --p-ink: #17170f; --p-muted: #56554b;
+  --p-accent: #d2f45c; --p-accent-ink: #17170f; --p-action: #d2f45c; --p-action-ink: #17170f;
+  --p-accent-text: #4a5f0a;
+  --p-inv-bg: #17170f; --p-inv-surface: #24241b; --p-inv-ink: #f7f6f1; --p-inv-muted: #a8a698;
+  --p-inv-accent: #d2f45c; --p-inv-accent-ink: #17170f; --p-inv-action: #d2f45c; --p-inv-action-ink: #17170f;
+  /* the app mock-ups (assets/ui) take the same accent */
+  --fx-accent: #d2f45c; --fx-accent-ink: #17170f;
+  --font-display: "Cabinet Grotesk", system-ui, sans-serif;
+  --font-text: "Switzer", system-ui, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 104%;
+  --ly-scale: 0.96;
+}
+
+/* hero collage pieces (inside the visual) */
+  .ly-collage { container-type: inline-size; }
+  .pc { background: var(--p-bg); color: var(--p-ink); padding: 2.8cqw 3cqw; display: grid; align-content: start; gap: 1.6cqw; font: 400 max(13px, 2.3cqw)/1.4 var(--font-text); }
+  .pc .lbl { color: var(--p-muted); font-size: max(13px, 2cqw); }
+  .pc-q { display: flex; align-items: center; gap: 1.4cqw; border: 1.5px solid var(--p-ink); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; font-family: var(--font-mono); }
+  .pc-q svg { width: 2.6cqw; height: 2.6cqw; flex: none; }
+  .pc-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6cqw; padding-top: 1.6cqw; border-top: 1px solid rgb(20 20 20 / .1); }
+  .pc-row img { width: 3cqw; height: 3cqw; }
+  .pc-row small { color: var(--p-muted); font-size: max(13px, 2cqw); }
+  .pc mark { background: var(--p-accent); color: var(--p-ink); border-radius: .8cqw; padding: 0 .6cqw; }
+  .pc-big { font: var(--display-weight) 8cqw/1 var(--font-display); letter-spacing: -0.04em; }
+  .pc-md { font-family: var(--font-mono); font-size: max(13px, 2cqw); line-height: 1.7; }
+  .pc-md b { font-weight: 500; }
+  .pc-term { background: var(--p-inv-bg); color: #e9e9e6; font-family: var(--font-mono); }
+  .pc-term .dim { color: #9c9c9c; }
+  .pc-term .ok { color: #8fe0b4; }
+  .pc-quote { border-left: 3px solid var(--p-accent-text); padding-left: 1.6cqw; }
+  .pc-chip { display: flex; align-items: center; gap: 1.4cqw; }
+  .pc-chip img { width: 3.6cqw; height: 3.6cqw; }
+
+  /* app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .app .ui-avatar img { width: 16px; height: 16px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* card groups */
+  #features .panel { --p-h: 336px; }
+  #features .ui-note__av img { width: 18px; height: 18px; }
+  @media (max-width: 639px) { #features .panel { --p-h: 200px; } }
+  #works .dg-frame { margin-top: var(--s-7); }
+  .pc-icons { display: flex; gap: var(--s-3); }
+  /* the close word: display-face capitals rise above the kit line box (.86) and were clipped */
+  /* the close word: sized so "AllMyChats" fits the .wrap at every width, and not clipped at the top */
+  .closing__cta { min-width: 0; }
+  .close__word { font-size: clamp(44px, 14.5vw, 196px); line-height: 1.05; overflow: visible; max-width: 100%; }
+  @media (max-width: 639px) { .close--word .section-head--split > div { min-width: 0; max-width: 100%; } }
+
+  /* hero (critique 2026-12-01): the headline is the loudest type on the page, the button sits under
+     the lead with its reassurance; from 1024 the triptych becomes a split with the words centred */
+  .hero--triptych h1 { font-size: clamp(46px, 4.4vw + 18px, 88px); line-height: .96; letter-spacing: -0.045em; text-wrap: balance; }
+  .hero--triptych .hero__lead { font-size: var(--t-lead); max-width: 34ch; margin-top: var(--s-5); }
+  .hero--triptych .hero__cta { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .hero__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
+  @media (min-width: 1024px) {
+    /* four rows: the words and the button sit together in the middle, the collage runs the full height */
+    .hero--triptych .hero-text.hero__grid { grid-template-rows: 1fr auto auto 1fr; }
+    .hero--triptych .hero-text.hero__grid > :first-child { grid-column: 1 / span 5; grid-row: 2; align-self: end; }
+    .hero--triptych .ly-collage { grid-column: 7 / span 6; grid-row: 1 / -1; }
+    .hero--triptych .hero__cta { grid-column: 1 / span 5; grid-row: 3; margin-top: var(--s-7); }
+    .hero--triptych .hero__cta .btn { height: 56px; font-size: var(--t-body); }
+  }
+  @media (max-width: 1023px) { .hero--triptych .hero__cta { align-items: stretch; } }
+
+  /* rhythm: sections shorter than a screen size to their content instead of leaving a screen-tall gap */
+  main > :is(#works, #statement, #agents, #pricing, #faq) { height: auto; min-height: 0; }
+  #works .dg-frame { flex: none; height: clamp(340px, 48vh, 500px); }
+  /* the statement supports the hero, it does not outshout it */
+  #statement .mo-la__type { font-size: clamp(36px, 3.6vw + 10px, 64px); max-width: 16ch; }
+  /* the Cheat Sheet card shows the sheet it made */
+  .cs-md { display: block; margin-top: var(--s-2); padding: var(--s-3); border-radius: 8px; background: var(--u-fill, #f6f6f5);
+           font: 400 12px/1.6 var(--font-mono); color: var(--u-ink, #111); white-space: normal; }
+  .cs-md b { font-weight: 600; }
+  .checks li { text-wrap: pretty; }
+
+/* lime is too light for text on paper: the mock-ups' accent text and the plan card edge use the olive */
+.ui { --u-accent-text: var(--p-accent-text); }
+.card--plan.is-featured { border-color: var(--p-ink); box-shadow: inset 0 0 0 1px var(--p-ink); }
+/* on paper the mark and the plan checks are ink (lime is a fill, not a silhouette there); the dark footer keeps lime */
+.nav .mark, .checks li::before { background: var(--p-ink); }

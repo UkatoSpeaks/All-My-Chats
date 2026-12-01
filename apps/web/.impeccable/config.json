@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-01T10:18:45.080Z",
+        "reason": "Claude decided: the app reuses the landing page's font pairing (Mona Sans + Geist Mono, dealt by taste-skill) so both surfaces read as one brand"
+      }
+    ]
+  }
+}
