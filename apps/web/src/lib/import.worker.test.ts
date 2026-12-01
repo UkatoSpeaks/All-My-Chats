@@ -13,7 +13,7 @@ const claude = (id: string) => ({ uuid: id, name: 'n' + id, chat_messages: [{ uu
 const zipOf = async (name: string, files: Record<string, unknown>) => {
 	const z = new JSZip();
 	for (const [k, v] of Object.entries(files)) z.file(k, JSON.stringify(v));
-	return new File([await z.generateAsync({ type: 'uint8array' })], name);
+	return new File([await z.generateAsync({ type: 'blob' })], name);
 };
 
 it('turns a Claude manifest into the conversations download link only, and only claude.ai links', async () => {
