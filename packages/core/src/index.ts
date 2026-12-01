@@ -17,3 +17,4 @@ export interface Chat {
 
 export { parseChatGPT } from './chatgpt.ts';
 export { parseClaude, isClaudeExport } from './claude.ts';
+export { parseGemini, isGeminiExport, htmlToText } from './gemini.ts';

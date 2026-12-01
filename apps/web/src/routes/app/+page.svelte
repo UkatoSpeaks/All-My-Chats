@@ -12,7 +12,7 @@
 		{ id: 'all', label: 'All chats', ready: true },
 		{ id: 'chatgpt', label: 'ChatGPT', ready: true },
 		{ id: 'claude', label: 'Claude', ready: true },
-		{ id: 'gemini', label: 'Gemini', ready: false }
+		{ id: 'gemini', label: 'Gemini', ready: true }
 	];
 	const sourceName: Record<Source, string> = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' };
 	const day = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -24,6 +24,7 @@
 	let selectedId = $state<string | null>(null);
 	let busy = $state(false);
 	let status = $state('');
+	let statusLinks = $state<string[]>([]);
 	let dragging = $state(false);
 	let fileInput: HTMLInputElement | undefined = $state();
 	let searchInput: HTMLInputElement | undefined = $state();
@@ -48,14 +49,17 @@
 		loaded = true;
 	});
 
-	function importFile(file: File) {
+	function importFiles(files: File[]) {
+		if (!files.length) return;
 		busy = true;
-		status = `Reading ${file.name}…`;
+		statusLinks = [];
+		status = `Reading ${files.length === 1 ? files[0].name : `${files.length} files`}…`;
 		const worker = new Worker(new URL('../../lib/import.worker.ts', import.meta.url), { type: 'module' });
 		worker.onmessage = async (e: MessageEvent<ImportReply>) => {
 			worker.terminate();
 			if (!e.data.ok) {
 				status = e.data.error;
+				statusLinks = e.data.links ?? [];
 				busy = false;
 				return;
 			}
@@ -69,20 +73,18 @@
 			status = 'This file could not be read.';
 			busy = false;
 		};
-		worker.postMessage(file);
+		worker.postMessage(files);
 	}
 
 	function onPick(e: Event) {
-		const file = (e.currentTarget as HTMLInputElement).files?.[0];
-		if (file) importFile(file);
+		importFiles([...((e.currentTarget as HTMLInputElement).files ?? [])]);
 		(e.currentTarget as HTMLInputElement).value = '';
 	}
 
 	function onDrop(e: DragEvent) {
 		e.preventDefault();
 		dragging = false;
-		const file = e.dataTransfer?.files?.[0];
-		if (file) importFile(file);
+		importFiles([...(e.dataTransfer?.files ?? [])]);
 	}
 
 	async function clearAll() {
@@ -91,6 +93,7 @@
 		chats = [];
 		selectedId = null;
 		status = 'Archive cleared.';
+		statusLinks = [];
 	}
 
 	function onKey(e: KeyboardEvent) {
@@ -116,7 +119,7 @@
 	ondrop={onDrop}
 />
 
-<input bind:this={fileInput} type="file" accept=".zip,.json" onchange={onPick} hidden />
+<input bind:this={fileInput} type="file" accept=".zip,.json" multiple onchange={onPick} hidden />
 
 <div class="app">
 	{#if dragging}<div class="dropzone" use:pop>Drop to import</div>{/if}
@@ -141,24 +144,23 @@
 		</button>
 	</header>
 
-	{#if status}<p class="status" role="status" use:rise={{ y: -6 }}>{status}</p>{/if}
+	{#if status}<p class="status" role="status" use:rise={{ y: -6 }}>{status}{#each statusLinks as href, i (href)} <a {href} target="_blank" rel="noopener noreferrer">Download conversations{statusLinks.length > 1 ? ` part ${i + 1}` : ''}</a>{/each}</p>{/if}
 
 	{#if !loaded}
 		<p class="loading">Opening your archive…</p>
 	{:else if !chats.length}
 		<main class="empty" use:rise={{ y: 12 }}>
-			<h1>Bring in your ChatGPT or Claude chats</h1>
-			<p class="lead">Ask ChatGPT or Claude for your data, then drop the zip here. It is read inside this browser tab and never uploaded.</p>
+			<h1>Bring in your ChatGPT, Claude or Gemini chats</h1>
+			<p class="lead">Ask ChatGPT, Claude or Google for your data, then drop the zip here. It is read inside this browser tab and never uploaded.</p>
 			<ol class="steps">
-				<li><b>In ChatGPT</b> open Settings › Data controls › Export data. <b>In Claude</b> open Settings › Privacy › Export data.</li>
+				<li><b>In ChatGPT</b> open Settings › Data controls › Export data. <b>In Claude</b> open Settings › Privacy › Export data. <b>For Gemini</b> use Google Takeout, pick My Activity › Gemini Apps, format JSON.</li>
 				<li><b>Open the email</b> they send you and download the zip.</li>
 				<li><b>Drop the zip</b> anywhere on this page, or pick it below.</li>
 			</ol>
 			<button class="drop" type="button" onclick={() => fileInput?.click()} disabled={busy}>
 				<span class="drop__title">{busy ? 'Importing…' : 'Drop your export here'}</span>
-				<span class="drop__sub">A .zip, or conversations.json from inside it</span>
+				<span class="drop__sub">A .zip, or the conversations.json / MyActivity.json inside it</span>
 			</button>
-			<p class="note">Gemini import comes next.</p>
 		</main>
 	{:else}
 		<div class="work">
@@ -276,7 +278,6 @@
 	.drop:hover { border-color: var(--ink); }
 	.drop__title { font-size: 18px; font-weight: 500; }
 	.drop__sub { color: var(--muted); font-size: 14px; }
-	.note { color: var(--muted); font-size: 14px; }
 
 	.work { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(280px, 420px) 1fr; }
 	.side { border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; background: #fafaf8; }
